@@ -4,7 +4,8 @@ from sqlalchemy.orm import sessionmaker
 
 # This is the connection string — tells SQLAlchemy where your database is
 # format: postgresql://username:password@host:port/database_name
-DATABASE_URL = "postgresql://david@localhost/form_analyzer"
+import os
+DATABASE_URL = os.environ.get("DATABASE_URL", "postgresql://david@localhost/form_analyzer")
 
 # The engine is the actual connection to the database
 engine = create_engine(DATABASE_URL)
